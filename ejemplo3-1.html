@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+</body>
+
+<script>
+// Saber si un número es par o impar usando el operador % 
+const numero = 7;
+const esPar = numero % 2 === 0; 
+console.log(`¿${numero} es par?: ${esPar}`);
+
+// Calcular el área y perímetro de un rectángulo 
+const base = 8;
+const altura = 5;
+const area = (base * altura);
+const perimetro = 2 * (base + altura); 
+console.log(`Área: ${area} cm²`); 
+console.log(`Perímetro: ${perimetro} cm`);
+
+// triangulo
+const alturaT = 6;
+const baseT = 10;
+const areaT = (base * altura) / 2;
+console.log(`Área del triángulo: ${area} cm²`);
+
+//circulo
+const radio = 4;
+const areaC = Math.PI * Math.pow(radio, 2); 
+console.log(`Área del círculo: ${areaC.toFixed(2)} cm²`);
+
+//cubo
+const lado = 3;
+const volumenCubo = Math.pow(lado, 3);  
+console.log(`Volumen del cubo: ${volumenCubo} cm³`);
+
+// Calcular el promedio de tres notas 
+const nota1 = 80;
+const nota2 = 90; const nota3 = 70;
+const promedio = (nota1 + nota2 + nota3) / 3; 
+console.log(`Promedio: ${promedio}`);
+
+</script>
+</html>
