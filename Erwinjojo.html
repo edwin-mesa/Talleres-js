@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Quiz de JoJo</title>
+
+<style>
+body{
+    font-family: Arial;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+.pregunta{
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin: 15px 0;
+}
+
+.correcta{
+    color: green;
+}
+
+.incorrecta{
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Quiz de JoJo's Bizarre Adventure</h1>
+
+<div class="pregunta">
+<h3>1. ¿Quién es el protagonista de la Parte 3?</h3>
+
+<label><input type="radio" name="p1" value="a"> Jonathan Joestar</label><br>
+<label><input type="radio" name="p1" value="b"> Jotaro Kujo</label><br>
+<label><input type="radio" name="p1" value="c"> Josuke Higashikata</label>
+</div>
+
+<div class="pregunta">
+<h3>2. ¿Cómo se llama el Stand de Jotaro?</h3>
+
+<label><input type="radio" name="p2" value="a"> Crazy Diamond</label><br>
+<label><input type="radio" name="p2" value="b"> Gold Experience</label><br>
+<label><input type="radio" name="p2" value="c"> Star Platinum</label>
+</div>
+
+<div class="pregunta">
+<h3>3. ¿Quién es el villano principal de la Parte 4?</h3>
+
+<label><input type="radio" name="p3" value="a"> Yoshikage Kira</label><br>
+<label><input type="radio" name="p3" value="b"> Dio Brando</label><br>
+<label><input type="radio" name="p3" value="c"> Diavolo</label>
+</div>
+
+<div class="pregunta">
+<h3>4. ¿Cuál es el Stand de Giorno?</h3>
+
+<label><input type="radio" name="p4" value="a"> Gold Experience</label><br>
+<label><input type="radio" name="p4" value="b"> Killer Queen</label><br>
+<label><input type="radio" name="p4" value="c"> Stone Free</label>
+</div>
+
+<div class="pregunta">
+<h3>5. ¿Quién dice "Yare Yare Daze"?</h3>
+
+<label><input type="radio" name="p5" value="a"> Joseph Joestar</label><br>
+<label><input type="radio" name="p5" value="b"> Jolyne kujo</label><br>
+<label><input type="radio" name="p5" value="c"> Jotaro Kujo</label>
+</div>
+
+<button onclick="finalizar()">Enviar</button>
+
+<div id="resultado"></div>
+
+<script>
+
+function finalizar(){
+
+    let puntos = 0;
+
+    const respuestas = {
+        p1: "b",
+        p2: "c",
+        p3: "a",
+        p4: "a",
+        p5: "c"
+    };
+
+    const nombres = {
+        p1: "Jotaro Kujo",
+        p2: "Star Platinum",
+        p3: "Yoshikage Kira",
+        p4: "Gold Experience",
+        p5: "Jotaro Kujo"
+    };
+
+    let mensaje = "";
+
+    for(let pregunta in respuestas){
+
+        const seleccionada = document.querySelector(
+            `input[name="${pregunta}"]:checked`
+        );
+
+        if(seleccionada){
+
+            if(seleccionada.value === respuestas[pregunta]){
+                puntos++;
+                mensaje += `<p class="correcta">✅ ${pregunta}: Correcta</p>`;
+            }
+            else{
+                mensaje += `<p class="incorrecta">
+                ❌ ${pregunta}: Incorrecta.
+                Respuesta correcta: ${nombres[pregunta]}
+                </p>`;
+            }
+
+        }else{
+            mensaje += `<p class="incorrecta">
+            ⚠️ ${pregunta}: Sin responder.
+            Respuesta correcta: ${nombres[pregunta]}
+            </p>`;
+        }
+    }
+
+    document.getElementById("resultado").innerHTML =
+        `<h2>Puntuación: ${puntos}/5</h2>` + mensaje;
+}
+
+</script>
+
+</body>
+</html>
